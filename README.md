@@ -56,7 +56,3 @@ python -m dvl_fusion.pose_graph --run Run15_degraded_DVLlog_IMUlog --online --de
 python -m dvl_fusion.pose_graph --run Run15_degraded_DVLlog_IMUlog --online --depth-sigma 0.05 --lb-baselines none
 ```
 `python -m dvl_fusion.pose_graph --help` lists all options, including the added DVL scale error and the sensor errors for repeated noise draws.
-
-## Licence
-
-The code in this repository is released under the MIT licence (see `LICENSE`). The patches modify files of the Godot UUV simulation framework, which remain under the terms set by its authors.
