@@ -1,0 +1,20 @@
+diff --git a/addons/uuv_simulator/Shaders/ping.glsl b/addons/uuv_simulator/Shaders/ping.glsl
+index 760d490..4943001 100644
+--- a/addons/uuv_simulator/Shaders/ping.glsl
++++ b/addons/uuv_simulator/Shaders/ping.glsl
+@@ -80,7 +80,14 @@ void main() {
+ 
+ 
+     // Get sonar intesity
+-    float ndotv = max(dot(N, -dir), 0.0);
++    // Robust to materials that do not write valid normal/roughness (e.g. KHR_materials_unlit
++    // photogrammetry imported as Unshaded, double-sided): use |n.v|, fall back to a diffuse
++    // return when the normal is invalid, and keep at least 20 % diffuse so a surface that is
++    // in range always gives an echo.
++    float ndotv = abs(dot(N, -dir));
++    if (!(ndotv > 0.02)) ndotv = 0.5;
++    if (!(rough >= 0.0 && rough <= 1.0)) rough = 1.0;
++    rough = max(rough, 0.2);
+     float I = sonar_intensity(ndotv, rough, r_m);
+ 
+     // Degrade signal to match lobe pattern

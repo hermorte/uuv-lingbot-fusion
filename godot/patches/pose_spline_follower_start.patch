@@ -1,0 +1,15 @@
+diff --git a/addons/uuv_simulator/Tools and dataclasses/Spline/pose_spline_follower.gd b/addons/uuv_simulator/Tools and dataclasses/Spline/pose_spline_follower.gd
+index 201dc0e..c09a19e 100644
+--- a/addons/uuv_simulator/Tools and dataclasses/Spline/pose_spline_follower.gd	
++++ b/addons/uuv_simulator/Tools and dataclasses/Spline/pose_spline_follower.gd	
+@@ -38,6 +38,10 @@ func _ready() -> void:
+ 	_first_spline_pose = spline.sample(0.0)
+ 	t_elapsed -= start_delay
+ 	
++	# Start on the path right away (instead of waiting at the editor position
++	# until SimulationClock starts running)
++	if not override_start_pose:
++		self.global_transform = _first_spline_pose
+ 
+ func _physics_process(delta: float) -> void:
+ 	

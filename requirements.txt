@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+pandas
+gtsam==4.3.0
+evo
+open3d
+trimesh

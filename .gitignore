@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.npz
+*.pt
+*.pth
+*.png
+*.jpg
+*.pdf
+*.ply
+*.glb
+runs/
+.DS_Store

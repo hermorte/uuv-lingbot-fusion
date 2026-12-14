@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://4lvypeswcc0j"]
+
+[ext_resource type="PackedScene" uid="uid://bdiud7qb1miil" path="res://Environments/Environment.scn" id="1_7l4q7"]
+[ext_resource type="Script" uid="uid://bxs4kjrl8ik22" path="res://run_folder.gd" id="1_lyl6n"]
+[ext_resource type="ArrayMesh" uid="uid://b5shqyl0hb1ss" path="res://Assets/Seabed/Terrain.obj" id="2_mpl6x"]
+[ext_resource type="Texture2D" uid="uid://c18yjmjhg0iic" path="res://Assets/Seabed/sand_normal.png" id="3_lyl6n"]
+[ext_resource type="Script" uid="uid://dm0ew8hvv4xqm" path="res://addons/uuv_simulator/Sensors/Camera/FreeCam.gd" id="4_wmev8"]
+[ext_resource type="PackedScene" uid="uid://cfy1ufpf65uic" path="res://Assets/Corals/underwater_terrain_-_agisoftnaturechallenge.glb" id="5_bnw7k"]
+[ext_resource type="PackedScene" uid="uid://dlkbj7mfbs4o1" path="res://Assets/Color Checker/color_checker.glb" id="6_k07u2"]
+[ext_resource type="PackedScene" uid="uid://duqnjtgh52aki" path="res://Assets/Shipwrek/wooden_wreck_in_river_medway.glb" id="7_0jm4x"]
+[ext_resource type="PackedScene" uid="uid://cdvhrvvqbdful" path="res://BlueRov2/BlueROV2_PID.tscn" id="8_080hv"]
+[ext_resource type="Script" uid="uid://dl3vqwntgpd" path="res://addons/uuv_simulator/Tools and dataclasses/Spline/pose_spline_follower.gd" id="8_mpl6x"]
+[ext_resource type="Script" uid="uid://ba57gkolhadrp" path="res://addons/uuv_simulator/Hydrodynamics/bluerov2_fossen_hydrodynamics.gd" id="9_uwqnq"]
+[ext_resource type="Script" uid="uid://h4v8n08q46ty" path="res://addons/uuv_simulator/Sensors/Camera/camera_sensor.gd" id="10_xc2h3"]
+[ext_resource type="Script" uid="uid://dj2qtyimrwq0v" path="res://addons/uuv_simulator/Tools and dataclasses/axis_frame.gd" id="11_vr53k"]
+[ext_resource type="Script" uid="uid://ddmye0p22y0by" path="res://addons/uuv_simulator/Sensors/Camera/camera_image_logger.gd" id="12_f8mx5"]
+[ext_resource type="Script" uid="uid://ke128xsdhhl0" path="res://addons/uuv_simulator/Sensors/Ground Truth/ground_truth.gd" id="13_fmmh7"]
+[ext_resource type="Script" uid="uid://lxmgv8ffg0k2" path="res://addons/uuv_simulator/Sensors/Ground Truth/ground_truth_to_csv.gd" id="14_o3xlg"]
+[ext_resource type="Script" uid="uid://cesytn422fws" path="res://addons/uuv_simulator/Sensors/Sonar/FLS/fls_sensor.gd" id="15_tpitb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tf6q"]
+albedo_color = Color(0.67146206, 0.6297004, 0.530318, 1)
+normal_enabled = true
+normal_texture = ExtResource("3_lyl6n")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tm8hn"]
+points = PackedVector3Array(0.306813, 0.28455636, 0.28592843, 0.306813, 0.18378016, -1.2253888, -0.86851466, 0.11662234, -1.1580764, 0.9787595, 0.11662234, 0.856737, -0.86851466, 0.15022099, 0.856737, -0.6332387, 0.28455636, -0.82234323, 1.1801541, 0.15022099, -1.1580764, 1.247496, 0.25095773, -0.05001189, 0.7771545, 0.08300397, -0.4528503, -0.9023961, 0.08300397, 0.35303366, 1.2136146, 0.21733934, 0.8231844, 0.676352, 0.25095773, -1.0909712, -0.5997782, 0.21733934, 0.8231844, -0.86851466, 0.18378016, -1.0909712, 1.2136146, 0.15022099, 0.8231844, -0.86851466, 0.18378016, 0.856737, 0.8777466, 0.08300397, -0.25132754, 1.2136146, 0.21733934, -0.9901062, -0.53264666, 0.21733934, -1.1580764, -0.2639101, 0.11662234, 0.89049673, 0.5418785, 0.28455636, 0.18506348, -0.028634146, 0.08300397, -0.5199555, 0.07216835, 0.11662234, -1.1580764, -0.80138314, 0.25095773, -0.4528503, 0.710023, 0.21733934, -1.2253888, -0.46551514, 0.28455636, -0.8894484, -0.5997782, 0.28455636, -0.62082046, 1.2136146, 0.15022099, -1.0238659, 1.247496, 0.25095773, 0.35303366, 0.8777466, 0.15022099, 0.89049673, 0.50841796, 0.28455636, 0.31948102, 1.1130226, 0.11662234, -0.4864029)
+
+[sub_resource type="Resource" id="Resource_ka6s4"]
+script = ExtResource("9_uwqnq")
+force_neutral_buoyancy = true
+r_cg_buoyancy_local = Vector3(0, 0, -0.01)
+metadata/_custom_type_script = "uid://ba57gkolhadrp"
+
+[sub_resource type="Resource" id="Resource_qm8no"]
+script = ExtResource("11_vr53k")
+
+[sub_resource type="Resource" id="Resource_tm8hn"]
+script = ExtResource("11_vr53k")
+
+[sub_resource type="Resource" id="Resource_lp3xi"]
+script = ExtResource("11_vr53k")
+
+[sub_resource type="GDScript" id="GDScript_yg0hy"]
+script/source = "extends TextureViewer
+
+@export var sensor: CameraSensor
+
+func _get_texture() -> Texture2D:
+	return sensor.get_output_texture()
+"
+
+[sub_resource type="GDScript" id="GDScript_ka6s4"]
+script/source = "extends TextureViewer
+
+@export var sensor: FLS
+
+func _get_texture() -> Texture2D:
+	return sensor.get_sonar_sector_texture()
+"
+
+[node name="UnderwaterOpticsTest" type="Node3D" unique_id=218101709]
+
+[node name="RunFolder" type="Node" parent="." unique_id=1589896642]
+script = ExtResource("1_lyl6n")
+
+[node name="Environment" parent="." unique_id=391971347 instance=ExtResource("1_7l4q7")]
+
+[node name="Terrain" type="MeshInstance3D" parent="." unique_id=990938195]
+transform = Transform3D(30, 0, 0, 0, 3, 0, 0, 0, 30, 0, -4.0784225, -1.7360029)
+mesh = ExtResource("2_mpl6x")
+surface_material_override/0 = SubResource("StandardMaterial3D_6tf6q")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain" unique_id=1595906948]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D" unique_id=1555523788]
+shape = SubResource("ConvexPolygonShape3D_tm8hn")
+
+[node name="FreeCam" type="Camera3D" parent="." unique_id=1530152532]
+process_mode = 4
+transform = Transform3D(0.038689736, 0.32451272, -0.9450897, 0.0013089323, 0.94578063, 0.32480353, 0.9992505, -0.013803621, 0.036167234, -2.9061627, -1.8654853, -0.28028965)
+script = ExtResource("4_wmev8")
+metadata/_custom_type_script = "uid://dm0ew8hvv4xqm"
+
+[node name="Sketchfab_Scene" parent="." unique_id=301471781 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(-0.99904275, -0.028900472, 0.032841176, -0.02891607, 0.99958193, 0, -0.032827437, -0.0009496375, -0.9994606, 1.5082946, -3.3151813, -0.7858033)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=1303204728 instance=ExtResource("6_k07u2")]
+transform = Transform3D(-3.337994, 0, -3.722607, 0, 5, 0, 3.722607, 0, -3.337994, 2.0532851, -1.9104269, 1.247014)
+
+[node name="Sketchfab_Scene3" parent="." unique_id=154956086 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1053915, -3.4036942, -1.2059164)
+
+[node name="Sketchfab_Scene4" parent="." unique_id=960649226 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(-1.0841959, 0.023035424, -0.5137985, 0.020816263, 1.1997792, 0.0098647885, 0.5138931, 0, -1.0843956, 9.12672, -3.4481492, 6.8133597)
+
+[node name="Sketchfab_Scene5" parent="." unique_id=1485911475 instance=ExtResource("7_0jm4x")]
+transform = Transform3D(-0.9969576, 0, 0.07794608, 0, 1, 0, -0.07794608, 0, -0.9969576, 3.7316895, -3.7584958, -7.787199)
+
+[node name="Sketchfab_Scene6" parent="." unique_id=1033186959 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(0.99747264, 0.07105174, 0, -0.07105174, 0.99747264, 0, 0, 0, 1, -7.901588, -3.526528, -6.916382)
+
+[node name="Sketchfab_Scene7" parent="." unique_id=763215471 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0383997, -3.530209, 7.0938773)
+
+[node name="Sketchfab_Scene8" parent="." unique_id=222677241 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3876653, -3.742334, -8.032845)
+
+[node name="Sketchfab_Scene9" parent="." unique_id=1099832409 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.203188, -3.5588942, -15.399022)
+
+[node name="Sketchfab_Scene10" parent="." unique_id=39053162 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(0.9964393, -0.084313564, 0, 0.084313564, 0.9964393, 0, 0, 0, 1, 19.318228, -3.977221, -7.028102)
+
+[node name="Sketchfab_Scene11" parent="." unique_id=2046587925 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(0.5721781, 0.093970634, -1.9141008, -0.2187544, 1.9877402, 0.032194056, 1.9038801, 0.20014863, 0.578949, 18.716679, -4.0427103, -20.073175)
+
+[node name="Sketchfab_Scene12" parent="." unique_id=785851351 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(0.50158954, 0, -0.86510575, 0, 1, 0, 0.86510575, 0, 0.50158954, -0.88191843, -3.8613484, -23.658237)
+
+[node name="Sketchfab_Scene13" parent="." unique_id=1512662082 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.54451, -3.5249197, -26.97264)
+
+[node name="Sketchfab_Scene14" parent="." unique_id=1789913260 instance=ExtResource("5_bnw7k")]
+transform = Transform3D(0.7389612, 0.011392376, 0.6736517, -0.015414914, 0.9998813, 4.0218445e-10, -0.67357177, -0.010384282, 0.7390491, 0.7133569, -3.6463346, 12.779665)
+
+[node name="Vehicle" parent="." unique_id=1098396683 instance=ExtResource("8_080hv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46745205, -2.0376146, 0)
+visible = false
+hydro_model = SubResource("Resource_ka6s4")
+
+[node name="FLS" type="Node3D" parent="Vehicle" unique_id=1648542894]
+process_mode = 4
+transform = Transform3D(-4.371139e-08, 0.25881904, -0.9659258, 0, 0.9659258, 0.25881904, 1, 1.131334e-08, -4.222196e-08, 0.21, 0, 0)
+script = ExtResource("15_tpitb")
+max_range_m = 10.0
+source_gain = 300.0
+tvg_exponent = 2.5
+colormap = 1
+sample_rate = 60.0
+output_frame = SubResource("Resource_qm8no")
+metadata/_custom_type_script = "uid://cesytn422fws"
+
+[node name="PoseSplineFollower" type="Node3D" parent="." unique_id=1335762557]
+script = ExtResource("8_mpl6x")
+keypoints_path = "res://replay_keypoints_mytest.txt"
+override_start_pose = false
+metadata/_custom_type_script = "uid://dl3vqwntgpd"
+
+[node name="CameraSensor" type="Node3D" parent="PoseSplineFollower" unique_id=1385304919]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999998, 0, 0, 0)
+script = ExtResource("10_xc2h3")
+resolution = Vector2i(720, 480)
+fov_deg = 90.0
+brightness = 0.1
+saturation = 2.0
+noise_amount = 0.03
+output_frame = SubResource("Resource_tm8hn")
+metadata/_custom_type_script = "uid://h4v8n08q46ty"
+
+[node name="CameraImageLogger" type="Node" parent="PoseSplineFollower/CameraSensor" unique_id=1658099906 node_paths=PackedStringArray("sensor")]
+script = ExtResource("12_f8mx5")
+sensor = NodePath("..")
+metadata/_custom_type_script = "uid://ddmye0p22y0by"
+
+[node name="GroundTruth" type="Node3D" parent="PoseSplineFollower/CameraSensor" unique_id=585499553]
+script = ExtResource("13_fmmh7")
+output_frame = SubResource("Resource_lp3xi")
+metadata/_custom_type_script = "uid://ke128xsdhhl0"
+
+[node name="GroundTruthToCSV" type="Node" parent="PoseSplineFollower/CameraSensor/GroundTruth" unique_id=332277564 node_paths=PackedStringArray("ground_truth")]
+script = ExtResource("14_o3xlg")
+ground_truth = NodePath("..")
+metadata/_custom_type_script = "uid://lxmgv8ffg0k2"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1633080682]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1229901798 node_paths=PackedStringArray("sensor")]
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_yg0hy")
+sensor = NodePath("../../PoseSplineFollower/CameraSensor")
+initial_size = Vector2(100, 200)
+initial_offset = Vector2(50, 50)
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=1163526455 node_paths=PackedStringArray("sensor")]
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_ka6s4")
+sensor = NodePath("../../Vehicle/FLS")
+initial_size = Vector2(100, 300)
+initial_offset = Vector2(50, 300)
+metadata/_edit_use_anchors_ = true
