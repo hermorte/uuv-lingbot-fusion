@@ -19,7 +19,7 @@ This repository contains only the code written for the project. It does **not** 
 | `godot/scripts/run_folder.gd` | 4 | Gives every recording its own named folder for images and CSV logs |
 | `godot/scripts/raw_pose_recorder.gd`, `replay_auto_quit.gd` | 4.1, 4.3.2 | Record a driven route, and stop the replay when the route ends so every run has the same length |
 | `godot/route/replay_keypoints_mytest.txt` | 4.1 | The route used in all sequences (one pose every 0.5 s, 285 s) |
-| `godot/scenes/` | 4.2–4.4 | `Test_auto_ending.tscn` (camera-only runs), `my_DVL_test.tscn` (runs with DVL and IMU, realistic noise), `Mytest_follow.tscn` (route recording) |
+| `godot/scenes/my_DVL_test.tscn` | 4.2–4.4 | Scene for the recorded sequences: camera, DVL and kinematic IMU on the route follower, with the realistic sensor noise (water condition, FOV and noise are set in the Inspector for each run) |
 | `eval/run_lingbot_eval.sh`, `gt_to_tum.py`, `lingbot_to_tum.py`, `match_gt.py` | 5.2 | Zero-shot pipeline: frames → LingBot-Map → TUM trajectories → Sim(3) ATE with evo |
 | `eval/compare_*.py`, `segment_ate.py`, `diagnose.py`, `plot_*.py` | 6.1 | Zero-shot comparisons and plots |
 | `eval/dvl_fusion/core.py`, `run.py` | 5.3 | Scale correction with the DVL |
@@ -34,7 +34,7 @@ This repository contains only the code written for the project. It does **not** 
 1. Get the Godot UUV simulation framework (Godot 4.7, `ros2-bridge` branch) from its authors.
 2. Copy `godot/scripts/*` to the project root, except `imu_kinematic.gd`, which goes in `addons/uuv_simulator/Sensors/IMU/`.
 3. Apply the patches from the project root: `git apply godot/patches/*.patch`.
-4. Copy the scenes to `Tests/Mytests/` and the route to the project root. Set `run_name` on the `RunFolder` node and press play. The output is written to `user://SimulationOutput/<scene>/<run_name>/`.
+4. Copy the scene to `Tests/Mytests/` and the route to the project root. Set `run_name` on the `RunFolder` node and press play. The output is written to `user://SimulationOutput/<scene>/<run_name>/`.
 
 ## Using the Python scripts
 
